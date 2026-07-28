@@ -12,15 +12,17 @@ const matchesRouter = Router();
 matchesRouter.get('/', async (req, res) => {
   const parsed = listMatchesQuerySchema.safeParse(req.query);
 
-  if(!parsed.success) {
-    return res.status(400).json({ error:'Invalid query parameters', details: JSON.stringify(parsed.error)});
+    const limit = Math.min(parsed.data.limit ?? 50, MAX_LIMIT)
+
+
+    if(!parsed.success) {
+    return res.status(400).json({ error:'Invalid query parameters', details: parsed.error.issues});
   }
 
 
-  const limit = Math.min(parsed.data.limit ?? 50, MAX_LIMIT)
 
   try {
-    const data = await db.select().from(matches).orderBy(desc('createdAt')).limit(limit);
+    const data = await db.select().from(matches).orderBy(desc(matches.createdAt)).limit(limit);
 
    return res.status(200).json(data);
 
@@ -38,7 +40,7 @@ matchesRouter.post('/create', async (req, res) => {
 
 
   if(!parsed.success) {
-   res.status(400).send({ error:'Invalid match data', details: JSON.stringify(parsed.error)});
+   res.status(400).send({ error:'Invalid match data', details: parsed.error.issues});
  }
 
 
@@ -57,9 +59,6 @@ matchesRouter.post('/create', async (req, res) => {
  } catch(e) {
    res.status(500).send({ error:'Internal server error', details: JSON.stringify(e)});
  }
-
-
-  res.status(200).send({ message:'Matches'});
 })
 
 export default matchesRouter;
