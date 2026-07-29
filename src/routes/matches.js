@@ -54,10 +54,14 @@ matchesRouter.post('/create', async (req, res) => {
      awayScore: awayScore ?? 0
    }).returning();
 
+   if(res.app.locals.broadcastMatchCreated) {
+       res.app.locals.broadcastMatchCreated(event);
+   }
+
    res.status(201).json({ data: event});
 
  } catch(e) {
-   res.status(500).send({ error:'Internal server error', details: JSON.stringify(e)});
+   res.status(500).send({ error:'Internal server error', details: e});
  }
 })
 
