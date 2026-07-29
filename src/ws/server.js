@@ -9,12 +9,12 @@ function sendJson(socket, payload) {
 }
 
 function broadcastJson(wss, payload) {
-    wss.clients.forEach(client => {
+    for(const client of wss.clients) {
         if(client.readyState !== WebSocket.OPEN) {
-            return;
+            continue;
         }
         client.send(JSON.stringify(payload));
-    });
+    }
 }
 
 export function attachWebSocketServer(server) {

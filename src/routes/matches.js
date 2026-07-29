@@ -4,7 +4,6 @@ import {db} from "../db/db.js";
 import {matches} from "../db/schema.js";
 import {getMatchStatus} from "../utils/match-status.js";
 import {desc} from "drizzle-orm";
-import app from "express/lib/application.js";
 
 const MAX_LIMIT = 100;
 
