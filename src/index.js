@@ -2,6 +2,7 @@ import express from 'express';
 import http from 'http';
 import matchesRouter from "./routes/matches.js";
 import {attachWebSocketServer} from "./ws/server.js";
+import {securityMiddleware} from "./arcjet.js";
 
 const PORT = process.env.PORT || 8000;
 
@@ -13,6 +14,7 @@ const server = http.createServer(app);
 
 app.use(express.json());
 
+app.use(securityMiddleware());
 app.use('/matches', matchesRouter);
 
 const {broadcastMatchCreated} = attachWebSocketServer(server);
